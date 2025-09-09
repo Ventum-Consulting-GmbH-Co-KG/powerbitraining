@@ -1,0 +1,698 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Exercise 4: Share Dashboards &amp; Data</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 3px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-block;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(50, 48, 44, 1);
+}
+.highlight-gray {
+	color: rgba(115, 114, 110, 1);
+	fill: rgba(115, 114, 110, 1);
+}
+.highlight-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.highlight-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.highlight-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.highlight-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.highlight-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(205, 60, 58, 1);
+	fill: rgba(205, 60, 58, 1);
+}
+.highlight-default_background {
+	color: rgba(50, 48, 44, 1);
+}
+.highlight-gray_background {
+	background: rgba(248, 248, 247, 1);
+}
+.highlight-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.highlight-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.highlight-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.highlight-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.highlight-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.highlight-purple_background {
+	background: rgba(248, 243, 252, 1);
+}
+.highlight-pink_background {
+	background: rgba(252, 241, 246, 1);
+}
+.highlight-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(115, 114, 110, 1);
+	fill: rgba(115, 114, 110, 1);
+}
+.block-color-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.block-color-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.block-color-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.block-color-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.block-color-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(205, 60, 58, 1);
+	fill: rgba(205, 60, 58, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(248, 248, 247, 1);
+}
+.block-color-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.block-color-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.block-color-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.block-color-purple_background {
+	background: rgba(248, 243, 252, 1);
+}
+.block-color-pink_background {
+	background: rgba(252, 241, 246, 1);
+}
+.block-color-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 99, 174, 0.172); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="0d605119-4015-42d0-8ee3-057292de8f08" class="page sans"><header><h1 class="page-title">Exercise 4: Share Dashboards &amp; Data</h1><p class="page-description"></p><table class="properties"><tbody></tbody></table></header><div class="page-body"><h1 id="79066329-e900-439c-8494-f01cbce7b430" class="">Anleitung</h1><p id="d8142e38-2e62-4478-8111-e4e03a74546d" class="">
+</p><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="5a1b97e0-99d2-4efb-9f5d-103d17dd7c04"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">Es gibt für diese Übung keine Datei im Arbeitsbereich, da es deine Aufgabe ist, die Datei zu erstellen.</div></figure><p id="fe3cf4d6-c065-4fa8-8e1f-4b8915545f26" class="">
+</p><p id="f34625b9-ee4f-4b64-ac02-de6162368811" class=""><mark class="highlight-blue"><strong><strong><strong><strong><strong><strong><strong><strong>Dashboard erstellen</strong></strong></strong></strong></strong></strong></strong></strong></mark></p><p id="5d681786-76a8-476f-b086-9761c29e89d5" class="">Dein Vorgesetzter möchte die wichtigsten Visualisierungen aus den Berichten zu Umsatzzahlen, Retouren, Materialausgaben und IT-Kosten in einem Dashboard zusammengefasst haben. Du entscheidest welche Diagramme du aufnimmst und wie du sie anordnest!</p><p id="e8c01c52-cf3f-49dc-9c84-faaee4bc3ee7" class="">
+</p><ul id="1ce66424-d89e-4694-8694-bd1b247da654" class="block-color-blue_background toggle"><li><details open=""><summary><mark class="highlight-blue_background">💡 Tipp</mark></summary><p id="682264f0-cd7b-4309-8323-949a0779742f" class="">Sobald du dein Dashboard erstellt hast, kannst du die “Anheften” Funktion nutzen um Visualisierungen hinzuzufügen.</p><figure id="e76e292c-17cf-4fdb-a3ae-fde4860b9b8a" class="image" style="text-align:center"><a href="Untitled.png"><img style="width:240px" src="Untitled.png"/></a></figure></details></li></ul><ul id="d1e18035-c311-4310-8f68-7bc803c6030e" class="block-color-brown_background toggle"><li><details open=""><summary>📝 Schritt-für-Schritt Erklärung</summary><ol type="1" id="dfdbc1b0-2654-4aa5-9a68-ee3deeecf9ff" class="numbered-list" start="1"><li>Öffne Power BI Service und erstelle ein neues Dashboard im Arbeitsbereich der Schulung.<figure id="2d3f2122-07e2-4531-974f-d4cb8ab3a533" class="image" style="text-align:center"><a href="Untitled%201.png"><img style="width:144px" src="Untitled%201.png"/></a></figure></li></ol><ol type="1" id="b0c7c7b9-ae06-45ca-9d9a-c7b9b79c43b8" class="numbered-list" start="2"><li>Gehe zurück auf den Arbeitsbereich und wähle den Bericht aus, der die gewünschte Visualisierung enthält.</li></ol><ol type="1" id="8f3b2607-f49e-4add-8c6f-0e43c9b27811" class="numbered-list" start="3"><li>Klicke auf das Anheften-Symbol bei den gewünschten Visualisierungen aus diesem Bericht<figure id="bbcb6234-29f6-464d-8c20-30739c10defb" class="image" style="text-align:center"><a href="Untitled%202.png"><img style="width:288px" src="Untitled%202.png"/></a></figure></li></ol><ol type="1" id="20be4140-5a81-4bd5-9b5b-e553d99e3ae3" class="numbered-list" start="4"><li>Wiederhole Schritte 2-4 für alle Berichte.</li></ol><ol type="1" id="7fce153b-10b2-4cda-9b82-4d70bc76c381" class="numbered-list" start="5"><li>Organisiere die Visualisierungen auf dem Dashboard nach Bedarf, indem du sie verschiebst und neu anordnest.</li></ol></details></li></ul><p id="a4ba25e4-0188-49c1-bb4a-ae732f7491db" class="">
+</p><p id="888c9b20-2e7e-409a-9b78-9a8206955a68" class="">
+</p><p id="10dbf2e4-3408-4731-a40e-378db5b1cd0c" class=""><mark class="highlight-purple"><strong>Bonusaufgabe 1:</strong></mark><strong> </strong>Definiere ein Mobiles Layout um auf Smartphones auf das Dashboard zuzugreifen zu können.<div class="indented"><ul id="2ecb8506-17d5-459a-b54d-ba952e8acff1" class="block-color-blue_background toggle"><li><details open=""><summary><mark class="highlight-blue_background">💡 </mark>Tipp</summary><figure id="7f0d6ea7-970e-45f7-863e-719124fd419d" class="image"><a href="Untitled%203.png"><img style="width:284px" src="Untitled%203.png"/></a></figure></details></li></ul></div></p><p id="68f8f95c-a59b-459c-8d3f-7cce0b88d532" class=""><mark class="highlight-purple"><strong>Bonusaufgabe 2:</strong></mark><strong> </strong>Hinterlege die Traton Farben als Template für dein Dashboard<div class="indented"><ul id="31d6f3b7-4b42-4dc2-a670-8ded659dcc14" class="block-color-blue_background toggle"><li><details open=""><summary><mark class="highlight-blue_background">💡 </mark>Tipp</summary><figure id="b5652fd3-13d9-482d-9b82-48cb3afe5f93" class="image"><a href="Untitled%204.png"><img style="width:284px" src="Untitled%204.png"/></a></figure></details></li></ul></div></p><p id="5526ae8c-50b0-41f9-a0c5-c95cba28848c" class=""><mark class="highlight-purple"><strong>Bonusaufgabe 3: </strong></mark><strong> </strong>Füge ein Textfeld ein, indem du dein Dashboard beschreibst.<div class="indented"><ul id="d7508b46-585c-490b-b903-7fa94e16b756" class="block-color-blue_background toggle"><li><details open=""><summary><mark class="highlight-blue_background">💡 </mark>Tipp</summary><figure id="f7506772-7719-4bc9-a5b5-92c56d868d12" class="image"><a href="Untitled%205.png"><img style="width:336px" src="Untitled%205.png"/></a></figure></details></li></ul><p id="7514751b-947f-4cac-ab70-e4a7ea3b845d" class="">
+</p></div></p><p id="0443f417-e8c2-45e6-8c05-353ef6bbf702" class="">T<mark class="highlight-blue"><strong><strong><strong><strong><strong><strong><strong><strong>eilen von Dashboards und Berichten</strong></strong></strong></strong></strong></strong></strong></strong></mark></p><p id="645fa324-7a8d-4077-8e0b-a04eee791f2d" class="">Wähle mindestens einen Weg wie du dein Dashboard und deine Berichte mit deinem Vorgesetzten (in unserem Fall: deinem Sitznachbarn) teilen kannst.</p><p id="3e0d6fef-a6ff-48e9-b356-6bb02417ee21" class="">
+</p><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="8c1672fb-6e19-45a5-ace1-f6bfc656f73b"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">Du wirst merken, dass die Optionen zum Teilen sich zwischen Berichten und Dashboards unterscheiden.</div></figure><p id="13aeaa22-522e-4bdb-965f-e814c3241711" class="">
+</p><ul id="8bb7cbac-adad-4b23-9ae1-f36a97fcf4e7" class="toggle"><li><details open=""><summary>Teile das Dashboard / einen Bericht direkt über Power BI mit anderen Mitarbeitenden</summary><ol type="1" id="7d00466d-1d47-41bc-a452-003d2332375b" class="numbered-list" start="1"><li>Klicke auf das &quot;Teilen&quot; Symbol neben dem Dashboard.</li></ol><ol type="1" id="bed0643d-132a-48fd-9a8c-9ea6b88cdd21" class="numbered-list" start="2"><li>Wähle die Person oder Personengruppe aus, mit der du das Dashboard teilen möchtest.</li></ol><ol type="1" id="e96904c4-ad7c-4ec4-a70a-775c8821c87a" class="numbered-list" start="3"><li>Passe die Berechtigungen an, indem du auswählst, ob die Person das Dashboard nur anzeigen oder auch bearbeiten kann.</li></ol><ol type="1" id="c37ffc04-5f8a-45f4-97fd-a7d0c1c454a2" class="numbered-list" start="4"><li>Klicke auf &quot;Senden&quot;, um das Dashboard zu teilen.</li></ol><ul id="1063ca77-d0e1-4e66-b7f1-41913a5a670f" class="block-color-blue_background toggle"><li><details open=""><summary><mark class="highlight-blue_background">💡 </mark>Mehr Informationen</summary><p id="79561fc7-9bb3-491c-a98e-1c8b80765419" class="">Angenommen, Sie haben Ihren Bericht in Power BI Desktop fertiggestellt und möchten anderen Personen den Zugriff darauf ermöglichen. Eine Möglichkeit, diesen Personen den Bericht bereitzustellen, besteht darin, ihn im Power BI-Dienst <em>freizugeben</em>. Sie veröffentlichen den Bericht in Ihrem eigenen oder einem anderen Arbeitsbereich. Sie können noch ein Dashboard für den Bericht erstellen, und schon kann es losgehen.</p><figure id="7d0d9dc6-9b33-42be-b99a-f6f8aeb2ffa5" class="image"><a href="https://learn.microsoft.com/de-de/power-bi/collaborate-share/media/service-how-to-collaborate-distribute-dashboards-reports/power-bi-share-new-look.png"><img src="https://learn.microsoft.com/de-de/power-bi/collaborate-share/media/service-how-to-collaborate-distribute-dashboards-reports/power-bi-share-new-look.png"/></a></figure><p id="7a565d12-7c73-44b7-a7a1-aa19a08b0ea2" class="">Sie benötigen eine Power BI Pro-Lizenz, um Ihre Inhalte freizugeben. Auch die Empfänger Ihrer Inhalte benötigen eine solche Lizenz, oder die Inhalte müssen sich in einem Arbeitsbereich in einer <a href="https://learn.microsoft.com/de-de/power-bi/enterprise/service-premium-what-is">Premium-Kapazität</a> befinden. Wenn Sie ein Dashboard oder einen Bericht freigeben, können Empfänger das Dashboard bzw. den Bericht anzeigen und damit interagieren. Wenn Sie ihnen die entsprechende Berechtigung erteilen, können die Empfänger das Dashboard bzw. den Bericht bearbeiten, kopieren und für ihre Kollegen freigeben. Sie sehen die gleichen Daten, die auch Ihnen im Dashboard oder Bericht angezeigt werden. Sie haben Zugriff auf alle Daten im zugrunde liegenden Dataset, sofern keine <a href="https://learn.microsoft.com/de-de/power-bi/enterprise/service-admin-rls">Sicherheit auf Zeilenebene</a> (Row-Level Security, RLS) angewendet wurde.</p><p id="c458d764-e533-4b42-b1d0-5b107c66fc86" class="">Sie können Berichte über Links freigeben, die Zugriff bieten:</p><figure id="f27b27d5-a0c3-4eae-8bd0-ce0911532545" class="image"><a href="https://learn.microsoft.com/de-de/power-bi/collaborate-share/media/service-how-to-collaborate-distribute-dashboards-reports/power-bi-copy-link-outlook-teams.png"><img src="https://learn.microsoft.com/de-de/power-bi/collaborate-share/media/service-how-to-collaborate-distribute-dashboards-reports/power-bi-copy-link-outlook-teams.png"/></a></figure><p id="3cedf004-3f14-4c64-99b0-91e1a94b31e2" class="">Darüber hinaus können Sie Berichte freigeben, indem Sie Benutzern direkten Zugriff gewähren:</p><figure id="247157c1-022c-486c-ae0f-df256783d8cd" class="image"><a href="https://learn.microsoft.com/de-de/power-bi/collaborate-share/media/service-how-to-collaborate-distribute-dashboards-reports/grant-report-access.png"><img src="https://learn.microsoft.com/de-de/power-bi/collaborate-share/media/service-how-to-collaborate-distribute-dashboards-reports/grant-report-access.png"/></a></figure><p id="3d139a3c-5cf3-4e8d-a09c-33e872151e1d" class="">Sie können Dashboards auch freigeben, indem Sie dem Benutzer direkten Zugriff gewähren, aber nicht über Links, die Zugriff gewähren:</p><figure id="d2a62e5e-4ce7-4d15-8232-d1c37697e89e" class="image"><a href="https://learn.microsoft.com/de-de/power-bi/collaborate-share/media/service-how-to-collaborate-distribute-dashboards-reports/grant-dashboard-access-dialog.png"><img src="https://learn.microsoft.com/de-de/power-bi/collaborate-share/media/service-how-to-collaborate-distribute-dashboards-reports/grant-dashboard-access-dialog.png"/></a></figure><p id="95172c8b-6601-47fb-8a19-344e1f33cbd6" class="">Wenn Sie ein Dashboard für Personen außerhalb Ihrer Organisation freigeben, können diese das Dashboard anzeigen und mit ihm interagieren, aber nicht für andere Benutzer freigeben.</p><p id="116da155-3516-4b10-8daa-9debc3d05f13" class="">Informieren Sie sich über das <a href="https://learn.microsoft.com/de-de/power-bi/collaborate-share/service-share-dashboards">Freigeben von Berichten und Dashboards </a>im Power BI-Dienst. Lesen Sie auch weitere Informationen zum Hinzufügen eines Filters zu einem Link und zum <a href="https://learn.microsoft.com/de-de/power-bi/collaborate-share/service-share-reports">Freigeben einer gefilterten Ansicht Ihres Berichts</a>.</p></details></li></ul></details></li></ul><ul id="92367953-96ab-431a-b276-73c5b7f80152" class="toggle"><li><details open=""><summary>Über Teams mit anderen teilen</summary><ol type="1" id="e583c698-4a77-406c-a0ed-38f499cdf15e" class="numbered-list" start="1"><li>Wähle “Mit Teams Chatten”.</li></ol><ol type="1" id="038e9e89-e943-46cb-9cfe-999de071973c" class="numbered-list" start="2"><li>Wähle den Kanal in dem du es teilen willst.</li></ol><ul id="8db5b199-65ef-43da-bbcf-663a4fee994d" class="block-color-blue_background toggle"><li><details open=""><summary><mark class="highlight-blue_background">💡 </mark>Mehr Informationen </summary><figure id="c552f3dd-5348-4e54-8f22-5b899e331336"><a href="https://learn.microsoft.com/de-de/power-bi/collaborate-share/service-embed-report-microsoft-teams" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">Einbetten von Power BI-Berichten in Microsoft Teams - Power BI</div><div class="bookmark-description">Erfahren Sie, wie Sie interaktive Power BI-Berichte problemlos in Kanäle und Chats von Microsoft Teams einbetten können.</div></div><div class="bookmark-href"><img src="https://learn.microsoft.com/favicon.ico" class="icon bookmark-icon"/>https://learn.microsoft.com/de-de/power-bi/collaborate-share/service-embed-report-microsoft-teams</div></div><img src="https://learn.microsoft.com/en-us/media/logos/logo-ms-social.png" class="bookmark-image"/></a></figure></details></li></ul></details></li></ul><ul id="5794f0b3-c6a8-4ff4-b758-c7e8f1052a30" class="toggle"><li><details open=""><summary>Teile einen Bericht als PDF</summary><p id="a2225cb3-5eba-4dd2-a2fc-b1f10e99ce5b" class="">Mit Power BI können Dashboards einfach als PDF-Datei geteilt werden. Folge diesen Schritten, um ein Dashboard als PDF zu teilen:</p><ol type="1" id="02a62c44-e771-45ca-b4c6-710cde842a5f" class="numbered-list" start="1"><li>Öffne das Dashboard, das du als PDF teilen möchtest.</li></ol><ol type="1" id="863dd95d-745e-48f2-a488-d73f8816d84c" class="numbered-list" start="2"><li>Klicke auf das &quot;Exportieren&quot; Symbol in der oberen rechten Ecke des Dashboards.</li></ol><ol type="1" id="1057cc87-a7f4-4f6d-8460-c722c99bf205" class="numbered-list" start="3"><li>Wähle &quot;Als PDF exportieren&quot; aus dem Dropdown-Menü.</li></ol><ol type="1" id="3f5fbc18-0cd8-483e-911a-809f0c42ce16" class="numbered-list" start="4"><li>Wähle die Optionen für das PDF-Exportformat, die Seitenorientierung und das Layout aus.</li></ol><ol type="1" id="bf45e909-249e-4028-a707-67c9b4c6cd35" class="numbered-list" start="5"><li>Klicke auf &quot;Exportieren&quot;.</li></ol><ol type="1" id="7abde015-0599-4eb1-b35d-6da60298fb98" class="numbered-list" start="6"><li>Wähle einen Speicherort für die PDF-Datei aus und benenne sie.</li></ol><ol type="1" id="1d702c46-c5cd-4389-ae28-93414948bf88" class="numbered-list" start="7"><li>Klicke auf &quot;Speichern&quot;.</li></ol><p id="ab78ceb4-b197-499f-bb78-4addaeeb54a1" class="">Das Dashboard wird nun als PDF-Datei exportiert und gespeichert. Du kannst diese Datei nun einfach per E-Mail oder einem anderen Kommunikationsmittel teilen.</p><p id="22e4e7df-60b7-43e7-af38-ae12229259f8" class="">Hinweis: Beim Export als PDF werden nur die sichtbaren Elemente des Dashboards exportiert. Wenn du also sicherstellen möchtest, dass alle Elemente des Dashboards exportiert werden, solltest du sicherstellen, dass alle Elemente auf dem Dashboard sichtbar sind, bevor du es exportierst.</p><ul id="5d16e8d3-9a41-4e48-a6e1-ea6c5646a65b" class="block-color-blue_background toggle"><li><details open=""><summary><mark class="highlight-blue_background">💡 </mark>Mehr Informationen zu statischen Dateiformaten und Drucken</summary><p id="0c08ace7-b068-446e-a19c-581c381bd018" class="">Über den Power BI-Dienst können Sie jedes der folgenden Elemente ausdrucken oder als PDF oder in einem anderen statischen Dateiformat speichern:</p><ul id="c888b63e-65e3-4327-98fb-740abff86c7a" class="bulleted-list"><li style="list-style-type:disc">Ein vollständiges Dashboard</li></ul><ul id="6498421a-b4c9-4dcf-bc75-1ecd875e9fba" class="bulleted-list"><li style="list-style-type:disc">Eine Dashboardkachel</li></ul><ul id="1c4dad43-45f5-4373-b3c2-20f226d097d3" class="bulleted-list"><li style="list-style-type:disc">Eine Berichtsseite</li></ul><ul id="35f6ed66-c2fa-4a4b-8d79-733882f2b59e" class="bulleted-list"><li style="list-style-type:disc">Einen paginierten Bericht</li></ul><ul id="0c5741bd-7c64-4dae-bade-4c89db210b2a" class="bulleted-list"><li style="list-style-type:disc">Eine Visualisierung aus dem Power BI-Dienst</li></ul><p id="265de991-0ab1-4572-ab2d-36cac4ce58af" class="">Bei Power BI-Berichten können Sie immer nur eine Seite ausdrucken. Das Ausdrucken eines vollständigen Berichts ist nicht möglich. Informieren Sie sich darüber, wie Sie <a href="https://learn.microsoft.com/de-de/power-bi/consumer/end-user-print">einen Bericht oder ein Dashboard drucken oder als statische Datei speichern</a>.</p></details></li></ul></details></li></ul><ul id="b56c5876-24b4-46ef-a171-b1a4a4a64958" class="toggle"><li><details open=""><summary>Visualisierungen aus Power BI Berichten als Bilder kopieren</summary><ol type="1" id="e74b80e1-99e6-4493-8cd5-48c444b28bae" class="numbered-list" start="1"><li>Öffne das Power BI Dashboard, das die gewünschte Visualisierung enthält.</li></ol><ol type="1" id="69ae412c-e534-4689-a9a5-e7d368a8f203" class="numbered-list" start="2"><li>Klicke auf die gewünschte Visualisierung, um sie auszuwählen.</li></ol><ol type="1" id="c9d30a92-449e-4162-a151-10970e525501" class="numbered-list" start="3"><li>Klicke auf das &quot;...&quot;-Symbol in der oberen rechten Ecke der Visualisierung.</li></ol><ol type="1" id="9655648c-d3a1-4fc1-a214-833161f16417" class="numbered-list" start="4"><li>Wähle &quot;Als Bild kopieren&quot; aus dem Dropdown-Menü.</li></ol><ol type="1" id="c651c5bb-c070-4144-aa8b-44542693b043" class="numbered-list" start="5"><li>Öffne das gewünschte Programm, in das du die Visualisierung einfügen möchtest (z.B. Microsoft Word oder PowerPoint).</li></ol><ol type="1" id="dc2159a0-767b-4383-9f4c-d715db6a2839" class="numbered-list" start="6"><li>Klicke auf &quot;Strg+V&quot; oder &quot;cmd+V&quot; (je nach Betriebssystem), um die Visualisierung als Bild einzufügen.</li></ol><ol type="1" id="b838c659-8042-472d-8476-0136be019973" class="numbered-list" start="7"><li>Wiederhole Schritte 2-6 für alle gewünschten Visualisierungen.</li></ol><ol type="1" id="78fdc11f-4e8f-41f5-a491-ce49562e423e" class="numbered-list" start="8"><li>Speichere das Dokument mit den eingefügten Visualisierungen.</li></ol></details></li></ul><ul id="bf89305d-fa9f-445a-96f1-945b311d83e1" class="toggle"><li><details open=""><summary>Berichte als Powerpoint teilen</summary><p id="f4b60d81-bc63-4f0f-95cf-fa35ef7e0fcb" class="">Um ein Power BI-Bericht als statische Powerpoint zu teilen, folge diesen Schritten:</p><ol type="1" id="2958cb48-b621-4d85-a265-e1e65e95de01" class="numbered-list" start="1"><li>Öffne das Bericht, das du als Powerpoint teilen möchtest.</li></ol><ol type="1" id="710159a9-9274-40e9-9e2f-80032d24d18b" class="numbered-list" start="2"><li>Klicke auf das &quot;Exportieren&quot; Symbol in der oberen rechten Ecke des Berichtes.</li></ol><ol type="1" id="74794855-fdf5-468f-98e2-7daa848a73bc" class="numbered-list" start="3"><li>Wähle &quot;Als Powerpoint exportieren&quot; aus dem Dropdown-Menü.</li></ol><ol type="1" id="4118dc70-8dd1-4858-b3de-b5edb8d67a54" class="numbered-list" start="4"><li>Wähle die Optionen für das Powerpoint-Exportformat, die Seitenorientierung und das Layout aus.</li></ol><ol type="1" id="9126948a-ad8e-4b99-b324-78713174de51" class="numbered-list" start="5"><li>Klicke auf &quot;Exportieren&quot;.</li></ol><ol type="1" id="fb09dd9e-8e0b-4145-89bd-8c3300402b1f" class="numbered-list" start="6"><li>Wähle einen Speicherort für die Powerpoint-Datei aus und benenne sie.</li></ol><ol type="1" id="2619b91d-1ff4-4c9b-99e7-b738f5ce03b1" class="numbered-list" start="7"><li>Klicke auf &quot;Speichern&quot;.</li></ol><p id="b5049eac-5ea2-42ac-a0a5-6bb602d814b9" class="">Der Bericht wird nun als Powerpoint-Datei exportiert und gespeichert. Du kannst diese Datei nun einfach per E-Mail oder einem anderen Kommunikationsmittel teilen.</p><p id="3dc72ab8-58ff-49f0-ab9d-6af5f03712e7" class="">Hinweis: Beim Export als Powerpoint werden nur die sichtbaren Elemente des Berichtes exportiert. Wenn du also sicherstellen möchtest, dass alle Elemente des Berichtes exportiert werden, solltest du sicherstellen, dass alle Elemente auf dem Berichte sichtbar sind, bevor du es exportierst.</p><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="20499209-4d2b-4425-9ad4-4493c78864bd"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">Um als Live Powerpoint teilen zu können müssen Administratorrechte von Traton vergeben werden.</div></figure><ul id="1cdd1faf-2444-40d8-b74f-811ebb0a3d40" class="block-color-blue_background toggle"><li><details open=""><summary><mark class="highlight-blue_background">💡 </mark>Mehr Informationen zum Live-Teilen</summary><p id="24dbad80-9e9c-4d36-962a-54e4e9b7fe6c" class="">Sie können Ihre datenbezogenen Vorträge mit interaktiven Power BI-Livedaten verbessern, indem Sie Power BI-Berichtsseiten zu PowerPoint hinzufügen. Sie können mit ihnen genauso wie in Power BI interagieren. Die Liveberichtseite ist sowohl im Bearbeitungs- als auch im Bildschirmpräsentationsmodus von PowerPoint interaktiv. Sie können Filter und Datenschnitte anwenden, Datenpunkte auswählen und einen Drilldown für Daten ausführen.</p><figure id="40ed7812-ba44-4d9f-a1bd-354f02e5749b" class="image"><a href="https://learn.microsoft.com/de-de/power-bi/collaborate-share/media/service-power-bi-powerpoint-add-in-view-present/power-bi-add-in-interact-report.gif"><img src="https://learn.microsoft.com/de-de/power-bi/collaborate-share/media/service-power-bi-powerpoint-add-in-view-present/power-bi-add-in-interact-report.gif"/></a></figure></details></li></ul></details></li></ul><p id="08a11858-4424-4198-920f-7645a250f8d1" class="">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

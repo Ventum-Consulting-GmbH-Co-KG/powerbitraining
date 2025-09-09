@@ -1,0 +1,722 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Exercise 3: Visualize Data</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 3px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-block;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(50, 48, 44, 1);
+}
+.highlight-gray {
+	color: rgba(115, 114, 110, 1);
+	fill: rgba(115, 114, 110, 1);
+}
+.highlight-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.highlight-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.highlight-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.highlight-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.highlight-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(205, 60, 58, 1);
+	fill: rgba(205, 60, 58, 1);
+}
+.highlight-default_background {
+	color: rgba(50, 48, 44, 1);
+}
+.highlight-gray_background {
+	background: rgba(248, 248, 247, 1);
+}
+.highlight-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.highlight-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.highlight-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.highlight-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.highlight-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.highlight-purple_background {
+	background: rgba(248, 243, 252, 1);
+}
+.highlight-pink_background {
+	background: rgba(252, 241, 246, 1);
+}
+.highlight-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(115, 114, 110, 1);
+	fill: rgba(115, 114, 110, 1);
+}
+.block-color-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.block-color-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.block-color-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.block-color-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.block-color-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(205, 60, 58, 1);
+	fill: rgba(205, 60, 58, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(248, 248, 247, 1);
+}
+.block-color-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.block-color-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.block-color-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.block-color-purple_background {
+	background: rgba(248, 243, 252, 1);
+}
+.block-color-pink_background {
+	background: rgba(252, 241, 246, 1);
+}
+.block-color-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 99, 174, 0.172); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="67da51f6-008b-4802-9385-4c13d9d111b1" class="page sans"><header><h1 class="page-title">Exercise 3: Visualize Data</h1><p class="page-description"></p><table class="properties"><tbody></tbody></table></header><div class="page-body"><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="92235564-92ea-4daf-b0af-0b20f317ea5f"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">Es gibt für diese Übung keine Datei im Arbeitsbereich, da es deine Aufgabe ist, die Datei zu erstellen.</div></figure><h1 id="dcbb5720-016e-4804-b6fe-ead66d03fe02" class="">Briefing: Datensatz</h1><p id="4d1b673a-c333-42f8-94da-6c1f737757c4" class="">Du arbeitest beim Skateboard Store von Microsoft und möchtest die IT Ausgaben aus dem Kalenderjahr 2022 auswerten. Die Ausgaben wurden nach den folgenden Kategorien gruppiert:</p><p id="9407ac0a-1144-4a5b-a964-acea4f167752" class="">
+</p><ol type="1" id="d53d7067-435c-491d-8efe-672e65f6646a" class="numbered-list" start="1"><li>Datum (an welchem Tag die Kosten entstanden sind)</li></ol><ol type="1" id="0c328ee6-969e-4cd1-b1f1-92448496e660" class="numbered-list" start="2"><li>IT Bereich &amp; Unterbereich</li></ol><ol type="1" id="32682963-0e40-42be-88d6-13e75e232c04" class="numbered-list" start="3"><li>Unternehmensbereich</li></ol><p id="4ed77522-f4c4-4f06-91fd-7a54ccd53e33" class=""><br/>Die Ausgaben sind pro Monat aggregiert.</p><p id="9865282d-6f27-4d96-a044-c4a60875d937" class="">Die Daten sind auf einem Azure SQL-Server gespeichert.<br/></p><ul id="ada10f7d-68ce-42ad-a66e-837c0f3e24d4" class="block-color-blue_background toggle"><li><details open=""><summary>Kennst du dich mit SQL aus? Klicke hier!</summary><p id="c527a405-bd74-4403-a7b3-e4b309b39aeb" class="">Schaue dir die Daten direkt auf dem Server vor dieser Übung an und versuch das Datenmodell zu verstehen.</p><p id="c7dca724-2a3f-4aea-b782-2dacec657706" class="">Die Zugangsdaten sind wie folgt:<div class="indented"><p id="877e0f54-5086-4704-a51e-42348942cae1" class="">Server: vexbisqlserver.database.windows.net<br/>Datenbank: PowerBIforConsultants<br/>User: ventum<br/>Passwort: BIrocks4ever</p></div></p><p id="724ae6c4-c503-40ee-a6da-c592286f01ad" class="">Du brauchst eine Software die auf Azure-SQL Datenbanken zugreifen kann, wie bspw. Excel PowerQuery oder TablePlus. Falls du keine installiert hast, wähle den zweiten Reiter aus.</p></details></li></ul><ul id="a1448fb2-a4ff-40f2-8081-978be94b136d" class="block-color-teal_background toggle"><li><details open=""><summary>Wenn nicht, klicke hier!</summary><p id="9d0b3310-5fb4-4e21-b60b-dd9a58e6b5d4" class="">Hier ist eine Excel Version der Daten die Power BI von einem SQL Server abruft:</p><figure id="fa96d593-48ee-4b7f-968d-7dd1d2de12b3"><div class="source"><a href="bung_1_Ersatz.xlsx">Übung 1 Ersatz.xlsx</a></div></figure><p id="a6940286-ca92-4155-90d2-2427052f428a" class="">Öffne sie und versuche die Daten zu verstehen bevor du mit der Übung fortfährst.</p></details></li></ul><h1 id="97a6380f-3810-4acd-8a78-eefd0a94b579" class="">Teil 1: Daten visualisieren</h1><p id="7fa97f48-59da-49bc-aaee-6afc1cf84ef8" class=""><em>Bitte gehe erst zurück zu den </em><strong><mark class="highlight-purple"><em>Bonusaufgaben</em></mark></strong><em> wenn du Teil 1 und 2 geschafft hast!</em></p><p id="ba2ff843-58c3-4c66-be67-8f3badec162c" class="block-color-blue"><strong>Erstellung eines neuen Berichtes</strong></p><ol type="1" id="7298f746-aee3-4954-bf61-956b46dee4af" class="numbered-list" start="1"><li>Navigiere in den <a href="Arbeitsbereich%209bb8350a31ef4ab9b4ff892f3dbd74fd.html"><img class="icon" src="CleanShot_2023-03-27_at_17.45.24.png"/>Arbeitsbereich</a> dieser Schulung</li></ol><ol type="1" id="a1f89e5b-cb39-4800-8ca3-de5a268b4e48" class="numbered-list" start="2"><li>Füge einen neuen Bericht hinzu</li></ol><ol type="1" id="89f8e8c8-465f-429d-bff4-b9eb383a2d22" class="numbered-list" start="3"><li>Wähle “Veröffentlichtes Datenset”</li></ol><ol type="1" id="10fc673d-3738-43d8-b194-3277d026e23b" class="numbered-list" start="4"><li>Klicke auf das Datenset “IT-Kosten”</li></ol><ol type="1" id="cdd823d4-0d93-4707-92bb-1908178c103a" class="numbered-list" start="5"><li>Klicke auf “Leeren Bericht erstellen”<figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="d9d49eb1-d0fb-4976-b612-49f2e5864aed"><div style="font-size:1.5em"><span class="icon">⚠️</span></div><div style="width:100%"><p id="00b68eab-404d-48db-99c4-87f2a98d44b7" class="">Wichtig:</p><figure id="c035bd8c-a0d3-45ca-9cc6-4a2446d7b2f0" class="image" style="text-align:center"><a href="Untitled%206.png"><img style="width:288px" src="Untitled%206.png"/></a></figure><p id="9e29958b-5cd0-4646-95f2-c22a4ce36301" class="block-color-gray">Falls du dich verklickt hast: Gehe zurück auf Home und wiederhole von Schritt 1. Bei der Aufforderung zum Speichern klicke auf “Nicht Speichern”.</p></div></figure><p id="46f171f4-544d-459f-bbcb-efddc43962d5" class="">
+</p></li></ol><p id="29c38ee8-d900-4759-baa6-a623643a3990" class="block-color-blue"><strong>Visualisierungen erstellen</strong></p><ol type="1" id="838385f1-ce69-433a-93e0-e2854cc5de6b" class="numbered-list" start="1"><li><a href="Liniendiagram%206f98e464c5114bb3a6634175132bd686.html"><img class="icon" src="line.png"/>Liniendiagram</a> der IT-Kosten pro Monat<ul id="e22f293e-d150-459d-945a-c2c0a6928fe2" class="block-color-blue_background toggle"><li><details open=""><summary><mark class="highlight-blue_background">💡 Tipp</mark></summary><p id="af9ec5c0-64ec-418b-80ff-46c9689a96c3" class="">‘Transaktionen‘[Datum] als X-Axe + ‘Transaktionen‘[Kosten] als Y-Axe</p></details></li></ul><ul id="51ea8fa7-3b0c-4cf1-9cab-eefbb1414e39" class="block-color-brown_background toggle"><li><details open=""><summary>📝 Schritt-für-Schritt Erklärung</summary><ol type="1" id="bbeac6af-b91d-46b0-8bca-bf2af188f2eb" class="numbered-list" start="1"><li>Füge ein <a href="Liniendiagram%206f98e464c5114bb3a6634175132bd686.html"><img class="icon" src="line.png"/>Liniendiagram</a> hinzu<ul id="643b20b1-4be2-4a77-b791-95b98ffbb77c" class="block-color-gray_background toggle"><li><details open=""><summary><em>Wo kann ich Visualisierungen hinzufügen?</em></summary><figure id="2e1b2198-3c9b-41e7-a8b9-9bac049f5e28" class="image"><a href="Untitled%207.png"><img style="width:2313px" src="Untitled%207.png"/></a></figure></details></li></ul></li></ol><ol type="1" id="ea753cfb-3ce7-4289-9da8-908bc3174ce2" class="numbered-list" start="2"><li>Füge aus dem Datenbereich ‘Transaktionen‘[Datum] als X-Axe + ‘Transaktionen‘[Kosten] als Y-Axe ein<ul id="93a0cd32-42c5-410e-9259-907d033ef22c" class="block-color-gray_background toggle"><li><details open=""><summary><em>Wie kann ich Daten zu einer Visualisierung hinzufügen?</em></summary><p id="bb6b0817-c728-43e4-8be8-144e5cc89374" class="">Ziehe die gewünschten Daten aus dem Datenbereich in den Visualisierungsbereich</p></details></li></ul></li></ol><ol type="1" id="cbbd16af-7b0f-4417-a1e2-10d59daa0c88" class="numbered-list" start="2"><li>Im Dropdown Menu des zuvor im Visualisierungspanel als X-Axe eingefügten Datum: ändere “Datumshierarchie” zu “Datum” <figure id="c4ecb5bc-7cf4-4a4c-a0bb-05e32d06ce6a" class="image" style="text-align:center"><a href="Untitled%208.png"><img style="width:302px" src="Untitled%208.png"/></a></figure></li></ol></details></li></ul><ul id="7f5e5f9f-1dab-42bd-9b0a-a3bea0824957" class="block-color-red_background toggle"><li><details open=""><summary>🔑 Fertige Visualisierung anzeigen</summary><p id="9523ebe0-5336-479e-af10-dcdecef3d151" class=""><span style="border-bottom:0.05em solid"><em>Überprüfe ob deine Werte die selben sind:</em></span></p><figure id="8461ead5-01c6-458c-84a0-5079c6bf2a8b" class="image" style="text-align:center"><a href="Untitled%209.png"><img style="width:589px" src="Untitled%209.png"/></a></figure><p id="05a34fd0-6874-4624-bc7c-77e8ff6de23f" class=""><strong><mark class="highlight-purple">Bonusaufgabe:</mark></strong> Formatiere die Visualisierung so wie im Lösungsvorschlag<div class="indented"><ul id="f14cf6de-f697-413d-bc92-4781dc1cf9b2" class="block-color-gray_background toggle"><li><details open=""><summary>Wie formatiere ich Visualisierungen?</summary><p id="bc9a89b0-8b8b-45b0-a04f-520913397685" class="">Du findest viele Einstellungen unter dem Reiter “Visual formatieren” auf der rechten Seite deines Bildschirms.</p><figure id="7bdaa639-f36b-4e36-8f08-c6833b3fc32a" class="image" style="text-align:center"><a href="Untitled%2010.png"><img style="width:240px" src="Untitled%2010.png"/></a></figure></details></li></ul><p id="cf4d595d-e89a-4008-ab79-6744340b519b" class="">
+</p></div></p></details></li></ul><p id="079dc56e-c7b5-4cc0-bf37-8e3244278ab6" class="">
+</p></li></ol><ol type="1" id="e576912b-9bce-4ade-b956-0c507ff5a6ff" class="numbered-list" start="2"><li><a href="Karte%20563be9666b174ce294438d04b65a3ad2.html"><img class="icon" src="karte.png"/>Karte</a>  mit der Anzahl der verschiedenen IT-Unterbereiche<ul id="b723d366-5a42-4983-a370-483c6c68d790" class="block-color-blue_background toggle"><li><details open=""><summary><mark class="highlight-blue_background">💡 Tipp</mark></summary><p id="6d3e921b-f855-4649-86f1-e7e63fa9b276" class="">Wähle [IT-Unterbereich ID] als Feld aus der ‘IT-Bereich‘ Tabelle als Wert. Ändere die Aggregierung über das Dropdown Menü des Wertes zu “Anzahl(Eindeutig)”.</p></details></li></ul><ul id="dd6f2ca3-75e4-4e6a-86c9-9e5240d41fbb" class="block-color-brown_background toggle"><li><details open=""><summary>📝 Schritt-für-Schritt Erklärung</summary><ol type="1" id="dc10a538-03fa-4f89-b3b0-245b6ab507e4" class="numbered-list" start="1"><li>Füge ein <a href="Karte%20563be9666b174ce294438d04b65a3ad2.html"><img class="icon" src="karte.png"/>Karte</a> -Visual hinzu auf dem die Gesamtanzahl aller IT-Unterbereiche angezeigt wird (egal ob diese in diesem Jahr Ausgaben hatten oder nicht).</li></ol><ol type="1" id="6a1ae930-a756-4b0a-b8ec-e2b763de0b40" class="numbered-list" start="2"><li>Wähle dafür [IT-Unterbereich ID] als Feld aus der ‘IT-Bereich‘ Tabelle als Wert. Ändere die Aggregierung über das Dropdown Menü des Wertes zu “Anzahl(Eindeutig)”.<figure id="4e3a24a6-1fbe-4c74-92a1-b48384f09916" class="image"><a href="Untitled%2011.png"><img style="width:428px" src="Untitled%2011.png"/></a></figure></li></ol></details></li></ul><ul id="6f3c2a35-ebba-4ea9-90ca-596b1da7875b" class="block-color-red_background toggle"><li><details open=""><summary>🔑 Fertige Visualisierung anzeigen</summary><p id="6cfb0c01-2dd4-43fb-bd23-d38b064ac8d7" class=""><span style="border-bottom:0.05em solid"><em>Überprüfe ob deine Werte die selben sind:</em></span></p><figure id="77379124-b631-48a9-8fea-8b0fc12643d1" class="image" style="text-align:center"><a href="Untitled%2012.png"><img style="width:240px" src="Untitled%2012.png"/></a></figure><p id="1412bc45-0372-4d38-bcf4-d055d0263da2" class=""><strong><mark class="highlight-purple">Bonusaufgabe:</mark></strong> Formatiere die Visualisierung so wie im Lösungsvorschlag<div class="indented"><ul id="97608123-5b44-44d6-af36-41c6baf9969b" class="block-color-gray_background toggle"><li><details open=""><summary>Wie formatiere ich Visualisierungen?</summary></details></li></ul><p id="831cf550-e9c3-439d-bd11-27d69aefaceb" class="">
+</p></div></p></details></li></ul></li></ol><p id="9923c377-67c1-49d9-a912-6d08d5786e69" class="">
+</p><ol type="1" id="c989e86c-23d5-4434-9753-99ea00d85b1e" class="numbered-list" start="3"><li> <a href="Karte%20563be9666b174ce294438d04b65a3ad2.html"><img class="icon" src="karte.png"/>Karte</a>  mit der Anzahl der einzelnen IT-Unterbereiche mit Ausgaben im Dezember 2022 <ul id="3dd426fc-0f08-4127-8946-9bdffa609620" class="block-color-blue_background toggle"><li><details open=""><summary><mark class="highlight-blue_background">💡 Tipp</mark></summary><p id="381c9c1c-159a-4dfa-9d94-f86f04f36c87" class="">Wähle [<strong>IT-Unterbereich ID</strong>] als Feld aus der <strong>‘Transaktionen‘ Tabelle</strong> als Wert und setze einen Filter für den Monat. Wir nutzen den Wert aus der Transaktionen Tabelle weil wir nur so nach den Werten aus dieser Tabelle filtern können.</p></details></li></ul><ul id="bb84c24f-3440-4643-8422-06fb3872548c" class="block-color-brown_background toggle"><li><details open=""><summary>📝 Schritt-für-Schritt Erklärung</summary><ol type="1" id="26a98e88-1671-42c7-a602-af1520ba6e23" class="numbered-list" start="1"><li>Füge ein weiteres Karten-Visual hinzu auf dem die Gesamtanzahl aller IT-Bereich angezeigt werden, die im Dezember 2022 Kosten hatten. D.h. wir wollen alle IT-Unterbereich aufzählen, für die wir in dieser Zeit aktive Projekte hatten bei denen Kosten angefallen sind.</li></ol><ol type="1" id="85eddceb-d5ee-445a-8279-55807d4d1ddc" class="numbered-list" start="2"><li>Wähle [IT-Unterbereich ID] als Feld aus der ‘Transaktion‘ Tabelle als Wert. Ändere die Aggregierung über das Dropdown Menü des Wertes zu “Anzahl(Eindeutig)”. Dafür musst du das Monatsfeld (Teil der Date Hierarchy) in die „Filter für dieses Visual“ Spalte ziehen und den Monat Dezember auswählen.<figure id="b4ba0057-04bf-4a2b-a86e-21ba62e4942f" class="image"><a href="Untitled%2013.png"><img style="width:446px" src="Untitled%2013.png"/></a></figure></li></ol></details></li></ul><ul id="670e4ae2-747f-4b3d-a862-f888b776892b" class="block-color-red_background toggle"><li><details open=""><summary>🔑 Fertige Visualisierung anzeigen</summary><p id="85af46c1-7eb4-4dc7-b563-6f841ebe574f" class=""><span style="border-bottom:0.05em solid"><em>Überprüfe ob deine Werte die selben sind:</em></span></p><figure id="2608540c-5dc3-4715-9782-12997b754db7" class="image" style="text-align:center"><a href="Untitled%2014.png"><img style="width:240px" src="Untitled%2014.png"/></a></figure><p id="3e7d0f74-10d5-4b11-9897-33f0ef28477a" class=""><strong><mark class="highlight-purple">Bonusaufgabe:</mark></strong> Formatiere die Visualisierung so wie im Lösungsvorschlag<div class="indented"><ul id="defb772a-7754-4235-b53d-298c24fa936c" class="block-color-gray_background toggle"><li><details open=""><summary>Wie formatiere ich Visualisierungen?</summary></details></li></ul></div></p></details></li></ul></li></ol><p id="6f487cf0-8046-4a0a-a4c1-43f7d20f3463" class="">
+</p><ol type="1" id="c9fcd7c2-20fb-46a2-8471-5d0dfb8d48d0" class="numbered-list" start="4"><li><a href="Tabelle%205b64b77634bb4cb7ad35cf577e2c75b5.html"><img class="icon" src="Tabelle.png"/>Tabelle</a> mit Auflistung aller Unternehmensbereiche<ul id="a63bebc4-2454-423f-87a1-d3d18daabef8" class="block-color-brown_background toggle"><li><details open=""><summary>📝 Schritt-für-Schritt Erklärung</summary><ol type="1" id="f6dc80a7-2c48-403c-b10c-6e68ebaa6f47" class="numbered-list" start="1"><li>Füge eine <a href="Tabelle%205b64b77634bb4cb7ad35cf577e2c75b5.html"><img class="icon" src="Tabelle.png"/>Tabelle</a>  hinzu die alle Unternehmensbereiche aufführt</li></ol><ol type="1" id="5556ed10-96c6-4157-b7d3-b9763a8fd28e" class="numbered-list" start="2"><li>Wähle “Unternehmensbereich” von der Tabelle “Unternehmensbereich” aus.</li></ol></details></li></ul><ul id="7eb229a9-2906-4b79-8ea6-54b3b7f826bc" class="block-color-red_background toggle"><li><details open=""><summary>🔑 Fertige Visualisierung anzeigen</summary><p id="1290bf18-ac29-4c4e-a4fc-2ebcb612482f" class=""><span style="border-bottom:0.05em solid"><em>Überprüfe ob deine Werte die selben sind:</em></span></p><figure id="81b8b4ff-f9be-4187-bb72-9b5e0923e5f4" class="image" style="text-align:center"><a href="Untitled%2015.png"><img style="width:120px" src="Untitled%2015.png"/></a></figure><p id="52c455fe-4482-47c2-98a3-bf26921474ed" class=""><strong><mark class="highlight-purple">Bonusaufgabe:</mark></strong> Formatiere die Visualisierung so wie im Lösungsvorschlag<div class="indented"><ul id="598367ad-be3a-4f36-b7c2-b6b5652ed409" class="block-color-gray_background toggle"><li><details open=""><summary>Wie formatiere ich Visualisierungen?</summary></details></li></ul><p id="11d9cd85-b08d-4654-8185-eb8e97af227d" class="">
+</p></div></p></details></li></ul><p id="0921299e-5846-48b4-be07-5ffd9f5cd5ed" class="">
+</p><figure class="block-color-teal_background callout" style="white-space:pre-wrap;display:flex" id="88392d2f-8295-4e6c-b823-7ff7ab886522"><div style="font-size:1.5em"><span class="icon">🧪</span></div><div style="width:100%">Klicke auf die Einträge in der Branchentabelle und beobachte, wie sich die anderen Visualisierungen verändern!</div></figure><p id="477b7e22-cdf7-4b6c-a6d3-9625e6c5e44a" class="">
+</p></li></ol><ol type="1" id="b02770b9-04b8-4838-a8d2-7c7ef3476a48" class="numbered-list" start="5"><li><a href="Gestapeltes%20S%C3%A4ulendiagram%2096c21cee498c4986b08e95371fbc36fb.html"><img class="icon" src="Gestapeltes_Saulendiagrm.png"/>Gestapeltes Säulendiagram</a> (100%) als prozentuale Übersicht der Unternehmensbereichskosten pro Monat<ul id="751f8b4f-3ce1-437f-8954-a4e177abeac2" class="block-color-blue_background toggle"><li><details open=""><summary><mark class="highlight-blue_background">💡 Tipp</mark></summary><p id="f6312772-adaf-4345-a941-8613b46d2c2b" class="">Kopiere das Liniendiagramm und ändere den Visual-Typ zu „Gestapeltes Säulendiagram <strong>(100%)</strong>“</p></details></li></ul><ul id="c6d15d23-590d-4b43-91c6-c28dd99f8a52" class="block-color-brown_background toggle"><li><details open=""><summary>📝 Schritt-für-Schritt Erklärung</summary><ol type="1" id="b2d41535-1d4d-4ba5-91e2-fe65c03d049b" class="numbered-list" start="1"><li>Kopiere das Liniendiagramm <mark class="highlight-gray">(Strg+C, dann Strg.+V)</mark></li></ol><ol type="1" id="be8a2b8f-023b-422c-aac4-c26110522348" class="numbered-list" start="2"><li>Ändere den Visual-Typ zu „Gestapeltes Säulendiagram (100%)“, indem du unter Visualisierungen auf <a href="Gestapeltes%20S%C3%A4ulendiagram%2096c21cee498c4986b08e95371fbc36fb.html"><img class="icon" src="Gestapeltes_Saulendiagrm.png"/>Gestapeltes Säulendiagram</a> (100%)  drückst.</li></ol><ol type="1" id="49bf2bc5-a1d6-4db1-8c9f-62a60f6078c5" class="numbered-list" start="3"><li>Füge im kopierten Diagramm [Unternehmensbereich] als Legende hinzu.<figure id="88712a6f-ea9b-4997-aa83-a8af22b87091" class="image" style="text-align:center"><a href="Untitled%2016.png"><img style="width:203px" src="Untitled%2016.png"/></a></figure></li></ol><p id="618846d8-e0d1-4617-b0ce-efc434e2b4a3" class="">
+</p></details></li></ul><ul id="5219ce71-c7cd-4288-9032-e7260ff80420" class="block-color-red_background toggle"><li><details open=""><summary>🔑 Fertige Visualisierung anzeigen</summary><p id="c38cc10d-9ffd-4c59-a5fe-0b9d6b5a468c" class=""><span style="border-bottom:0.05em solid"><em>Überprüfe ob deine Werte die selben sind:</em></span></p><figure id="0208efc1-bfca-46af-950f-760f8741b4fe" class="image" style="text-align:center"><a href="Untitled%2017.png"><img style="width:528px" src="Untitled%2017.png"/></a></figure><p id="263ab626-2e43-4f37-9502-8602b72bac9e" class=""><strong><mark class="highlight-purple">Bonusaufgabe:</mark></strong> Formatiere die Visualisierung so wie im Lösungsvorschlag<div class="indented"><ul id="f6ce27d1-5071-4a76-a89e-72f79572887c" class="block-color-gray_background toggle"><li><details open=""><summary>Wie formatiere ich Visualisierungen?</summary></details></li></ul><p id="fb09fdb4-3da8-40b4-84a0-387476c88ff7" class="">
+</p></div></p></details></li></ul><p id="e5438dee-7e01-4f0a-a824-8ccd1a192e69" class="">
+</p><figure class="block-color-teal_background callout" style="white-space:pre-wrap;display:flex" id="dcc7c646-f5f1-4b68-bec6-091a1cb09f21"><div style="font-size:1.5em"><span class="icon">🧪</span></div><div style="width:100%">Halte die ”Strg”-Taste gedrückt und wähle verschiedene Branchen in der Tabelle Branche aus. Beobachte, wie die Gesamtausgaben je nach Auswahl variieren.</div></figure><p id="3c5792ac-743f-4dff-b564-65299813331e" class="">
+</p></li></ol><ol type="1" id="d001f3e0-b46a-4135-907d-ce02355591ce" class="numbered-list" start="6"><li><a href="Matrix%20b83bd841533c47b4875a659760045e23.html"><img class="icon" src="Matrix.png"/>Matrix</a>  mit Kosten nach Monat und IT-Bereich<ul id="78836a18-20d3-4b50-a759-85ea265a80a8" class="block-color-brown_background toggle"><li><details open=""><summary>📝 Schritt-für-Schritt Erklärung</summary><ol type="1" id="fb197a66-152d-4074-8cd7-08036ae337c1" class="numbered-list" start="1"><li>Füge ein <a href="Matrix%20b83bd841533c47b4875a659760045e23.html"><img class="icon" src="Matrix.png"/>Matrix</a> Visual hinzu</li></ol><ol type="1" id="9ae8b22a-a21e-4768-99ca-72e5ff736918" class="numbered-list" start="2"><li>Wähle unter Datum &gt; Date Hierarchy [Monat] als Zeilenfeld aus, ‘IT-Bereich’[IT-Bereich] als Spaltenfeld und ‘Transaktionen’[Kosten] als Wertfeld.<figure id="4c8b2811-ddee-4b2d-ae5c-e3a25136bd61" class="image"><a href="Untitled%2018.png"><img style="width:353px" src="Untitled%2018.png"/></a></figure></li></ol></details></li></ul><ul id="2b273e54-2d86-433f-a68c-4d9012a4549a" class="block-color-red_background toggle"><li><details open=""><summary>🔑 Fertige Visualisierung anzeigen</summary><p id="911ae3d7-a7c8-4da4-9eaa-91a8e88b0783" class=""><span style="border-bottom:0.05em solid"><em>Überprüfe ob deine Werte die selben sind:</em></span></p><figure id="0428ffb1-b3e6-4325-985f-42471f66668d" class="image" style="text-align:center"><a href="Untitled%2019.png"><img style="width:480px" src="Untitled%2019.png"/></a></figure><p id="14d1cf68-ec58-4d77-92d2-96ef35a2a383" class=""><strong><mark class="highlight-purple">Bonusaufgabe:</mark></strong> Formatiere die Visualisierung so wie im Lösungsvorschlag<div class="indented"><ul id="9b9dd9f7-372b-4fce-9fef-2a0b5a685f8d" class="block-color-gray_background toggle"><li><details open=""><summary>Wie formatiere ich Visualisierungen?</summary></details></li></ul><p id="838da30d-c73b-4402-87f3-23edf8e9453d" class="">
+</p></div></p></details></li></ul><p id="903074e9-0184-405f-aff5-f9ce502ce088" class="">
+</p><figure class="block-color-teal_background callout" style="white-space:pre-wrap;display:flex" id="248401ac-4f39-4965-a928-8d7a62538e60"><div style="font-size:1.5em"><span class="icon">🧪</span></div><div style="width:100%">Klick in die Matrix und beobachte, wie sich die KPIs verändern, je nachdem, welche Zelle ausgewählt ist. Macht es einen Unterschied, ob man auf einen Zeilentitel, einen Spaltentitel oder auf einen der numerischen Werte in der Tabelle klickt? Wenn ja, warum?</div></figure><figure class="block-color-teal_background callout" style="white-space:pre-wrap;display:flex" id="2bc4c43d-6cf9-4365-a94a-7f98b589f6e9"><div style="font-size:1.5em"><span class="icon">🧪</span></div><div style="width:100%">Denkaufgabe: Was wäre wenn wir Daten von mehr als einem Jahr hätten? Wie würde sich unsere Matrix verändern?</div></figure></li></ol><p id="4aed4e44-6c1d-4a6b-9a79-5616be453a92" class="">
+</p><ul id="0fd79e3c-81af-4c3f-b43b-6dcde2c03269" class="block-color-red_background toggle"><li><details open=""><summary><strong>🔑 Endergebnis anzeigen</strong></summary><p id="60f6c687-80f0-4268-b0a6-da164e683f61" class=""><span style="border-bottom:0.05em solid"><em>Überprüfe ob deine Werte die selben sind:</em></span></p><figure id="361e03c0-64f7-4c61-a930-716e35e3ec6a" class="image" style="text-align:center"><a href="Untitled%2020.png"><img style="width:576px" src="Untitled%2020.png"/></a></figure><p id="eed54e5e-5117-4beb-896a-240399384a98" class="">
+</p><p id="d01c69b3-1cce-471c-9edf-deb15e51b576" class="">(Natürlich ist dies nur ein Lösungsbeispiel und nicht ein perfekter Bericht)</p><p id="4eaa3b59-988a-46b4-a241-9d54026f832a" class="">
+</p></details></li></ul><p id="5a27a35e-177f-4c8a-b1e2-1d99225827d4" class="">
+</p><p id="976fe206-1693-41cf-97d6-9f95317e90b3" class=""><strong><mark class="highlight-purple">Bonusaufgabe: </mark></strong>Füge ein <a href="Datenschnitt%204d1f862a25c4493baca65808ff55c830.html"><img class="icon" src="CleanShot_2023-03-28_at_17.29.00.png"/>Datenschnitt</a>  Visual mit den IT-Bereichen als Wert ein. Ändern Sie die Ausrichtung, die Hintergrundfarbe und die Schriftfarbe, sodass es wie auf dem Screenshot aussieht:</p><figure id="88588950-3bdc-425b-bd86-b59cddbe97af" class="image"><a href="Untitled%2021.png"><img style="width:336px" src="Untitled%2021.png"/></a></figure><p id="d195fa76-c974-4df3-9839-6911ae5d99eb" class=""><strong><mark class="highlight-purple">Bonusaufgabe: </mark></strong>Formatiere den Bericht so, dass er einen Titel hat, den Farben von Traton entspricht und das Logo von Traton zeigt.</p><p id="dc4c617f-b84d-4ccb-93f3-f67c9b1d6316" class="">
+</p><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="4338727b-4d0c-4092-9b5d-0fe625f47b22"><div style="font-size:1.5em"><span class="icon">⚠️</span></div><div style="width:100%">Vergiss nicht deinen Bericht zu speichern. Bitte füge deinen Vornamen in den Berichtnamen ein um Verwechslungen vorzubeugen.</div></figure><h1 id="e0f04e2c-f774-4bef-875b-072e62635790" class="">Teil 2: Ziele als Metriken festlegen</h1><p id="a4f09c57-03ca-46bd-bfd4-56a5be59e679" class="">Dein Vorgesetzter hat dir die Aufgabe gegeben, die monatlichen IT Kosten auf einen Wert von unter 50 Millionen Euro zu verringern. Du hast dafür bis zum 01.01.2024 Zeit. Erstelle eine Scorecard (Metriken) um die Fortschritte zum Ziel transparent mit deinem Vorgesetzten zu teilen. </p><p id="26ccdcef-c8f1-4818-b667-01225050285b" class="">
+</p><p id="f17fa9ba-5952-4ac7-ab54-1ba9946a4d49" class="block-color-blue"><strong>Erstellung einer neuen Scorecard (Metriken)</strong></p><ol type="1" id="683380dc-84b3-4824-bd47-14b1a7b85012" class="numbered-list" start="1"><li>Navigiere in den <a href="Arbeitsbereich%209bb8350a31ef4ab9b4ff892f3dbd74fd.html"><img class="icon" src="CleanShot_2023-03-27_at_17.45.24.png"/>Arbeitsbereich</a> dieser Schulung</li></ol><ol type="1" id="92bfd31b-0783-42f6-99d3-9d3d34711486" class="numbered-list" start="2"><li>Füge eine neue Scorecard hinzu<ul id="6ab062a2-0cba-422a-8944-7a627ec5955a" class="block-color-blue_background toggle"><li><details open=""><summary><mark class="highlight-blue_background">💡 Tipp</mark></summary><figure id="300e8d8a-439b-458b-8014-61db4fb78026" class="image"><a href="Untitled%2022.png"><img style="width:432px" src="Untitled%2022.png"/></a></figure></details></li></ul></li></ol><ol type="1" id="1411bb21-38c7-4a9c-9bba-3570d8a5d558" class="numbered-list" start="3"><li>Füge einen Titel hinzu</li></ol><ol type="1" id="c6a15f4a-5753-440c-8c63-dc8dc982eb4f" class="numbered-list" start="4"><li>Wähle für aktuellen Wert die letzten monatlichen Gesamtkosten aus dem zuvor erstellten Bericht aus<ul id="8de6c407-a4af-435f-a8db-223817c1364a" class="block-color-brown_background toggle"><li><details open=""><summary>📝 Schritt-für-Schritt Erklärung</summary><ol type="1" id="91cfdd27-fd44-4d5c-9190-3f090473b4bf" class="numbered-list" start="1"><li>Klicke auf “Einrichten”<figure id="1aa83268-4654-4bb0-afdb-2cee2e09be41" class="image"><a href="Untitled%2023.png"><img style="width:124px" src="Untitled%2023.png"/></a></figure></li></ol><ol type="1" id="844e546a-e78f-4585-82d6-0a06148c995a" class="numbered-list" start="2"><li>Wähle “Mit Daten verbinden”</li></ol><ol type="1" id="00126ec0-47be-45bc-a654-349a90add5b9" class="numbered-list" start="3"><li>Klicke auf den Bericht den du zuvor erstelltest hast</li></ol><ol type="1" id="365cfc15-055d-49d9-a617-34da848bc5d9" class="numbered-list" start="4"><li>Wähle das Liniendiagram IT-Kosten pro Monat aus</li></ol><figure id="6c6ff320-3de4-4fba-aa14-cbe561c9f93f" class="image"><a href="Untitled%2024.png"><img style="width:384px" src="Untitled%2024.png"/></a></figure><p id="50648d28-5bf0-431d-8c2e-8e52420a6f47" class="">
+</p><p id="63ef97ae-cd0d-42f5-8051-044e6a81338e" class=""><em>Danach sollte das Feld so aussehen:</em></p><p id="265d8fa7-eea3-4e90-b3ff-260ece3150a3" class="">
+</p><figure id="6ef6454f-7f61-4178-8507-f69385e29623" class="image"><a href="Untitled%2025.png"><img style="width:248px" src="Untitled%2025.png"/></a></figure><p id="dd384e15-fdae-4fb7-b69d-fe9d221296eb" class="">
+</p></details></li></ul></li></ol><ol type="1" id="180ad238-1ef5-4335-9b5e-989f8c2802a2" class="numbered-list" start="5"><li>Füge manuell ein Ziel hinzu <mark class="highlight-gray">(bspw. 50 Millionen €)</mark><ul id="db34e076-864a-4efd-bc49-fe69366e1e66" class="block-color-brown_background toggle"><li><details open=""><summary>📝 Schritt-für-Schritt Erklärung</summary><p id="0a778e16-6754-48ef-916b-899007af269d" class="">Den Wert manuell eingeben:</p><figure id="b0088e0c-1fbb-4360-9136-eedb918887e5" class="image"><a href="Untitled%2026.png"><img style="width:522px" src="Untitled%2026.png"/></a></figure></details></li></ul></li></ol><ol type="1" id="32094210-20d9-478f-bbd6-13d2c24e45fb" class="numbered-list" start="6"><li>Füge ein Fälligkeitsdatum hinzu <mark class="highlight-gray">(bspw. 1 Jan 2024 €)</mark></li></ol><ul id="b3f0cdcd-afd6-4b8b-ad00-5fcb94895609" class="block-color-red_background toggle"><li><details open=""><summary><strong>🔑 Ergebnis anzeigen</strong></summary><p id="85f89eb1-cb4a-47da-9afd-bf0bdb48bc1b" class=""><span style="border-bottom:0.05em solid"><em>Überprüfe ob deine Werte die selben sind:</em></span></p><figure id="ed344114-6bc6-4c95-8b59-4b2beadd661d" class="image"><a href="Untitled%2027.png"><img style="width:1707px" src="Untitled%2027.png"/></a></figure><p id="871f59f7-40a5-4069-8515-638c9058e273" class="">
+</p></details></li></ul><ul id="42d337ce-51a2-4fde-9645-6142ccb48c37" class="block-color-blue_background toggle"><li><details open=""><summary>❓<mark class="highlight-blue_background"> Warum sehe ich keine Trendlinie?</mark></summary><p id="a2a08e74-575a-44b3-8820-64840c47351f" class=""><span style="border-bottom:0.05em solid"><em><strong>Einfache Erklärung: Limitierung von Power BI</strong></em></span></p><p id="18db86b9-41d4-4de8-9d61-175e8602a61b" class="">
+</p><p id="6626b741-3525-4de9-aaf2-62876fb06ecb" class=""><em>Erweiterte Erklärung:</em></p><p id="25ab6468-e5c0-43da-a825-b99bfe7ce8ba" class="">Nur wenn der Wert bei einer historisierten Visualisierung (d.h. einer Visualisierung die das Datumsfeld nutzt) ausgewählt wird, kann ein Trend erkannt werden.</p><p id="b5d6fb1a-214d-4b66-ad6b-a80307dd9259" class=""><strong>Beispiel 1:</strong></p><figure id="f0a5f50f-1e7c-4789-b6da-52e9a99323a9" class="image"><a href="Untitled%2024.png"><img style="width:336px" src="Untitled%2024.png"/></a></figure><p id="3a21d900-9614-4a97-9bd3-f429a88a21db" class="">Hier ist in diesem Liniendiagramm das Datumsfeld ausgewählt. Es wird eine Trendlinie angezeigt.</p><p id="d9c84b90-cdf0-4365-a97b-a2a1ad0c546b" class="">
+</p><p id="3322352a-ceac-4bb8-b74f-e0a0ff97ce56" class=""><strong>Beispiel 2:</strong></p><figure id="5543857e-34b5-45a8-a3b6-f9cd0a21b889" class="image"><a href="Untitled%2028.png"><img style="width:384px" src="Untitled%2028.png"/></a></figure><p id="69b14b2f-a3b9-4cc3-b5b5-1000e9603b7c" class="">Hier sind zwar die Monate erwähnt, jedoch nicht das original Datumsfeld. Deshalb gibt es keine Trendlinie.</p></details></li></ul><p id="d053ad09-b1c6-4260-8283-bf0d78c272b3" class="">
+</p><p id="fc110bb7-2ee3-4307-bf8d-fd208704f43d" class=""><mark class="highlight-blue"><strong>Scorecard abonnieren</strong></mark></p><p id="bc724021-41cd-41de-a4d4-cfc5d9cabaaf" class="">Du möchtest wöchentlich an dein Ziel erinnert werden. Richte dir dafür ein Email-Abo ein.</p><p id="91e6760f-81ed-4928-b243-68a09b576b88" class="">
+</p><ol type="1" id="72047875-f786-445f-bd74-58ff9d37e0be" class="numbered-list" start="1"><li>Klicke auf “Scorecard abonnieren”</li></ol><figure id="2346544f-fc0b-4b1e-a4b6-ac459496d555" class="image" style="text-align:left"><a href="Untitled%2029.png"><img style="width:200px" src="Untitled%2029.png"/></a></figure><ol type="1" id="1a1d8c12-c785-491d-82c3-f8898ac20854" class="numbered-list" start="2"><li>Wähle die Frequenz und klicke auf “Speichern”</li></ol><p id="60fc6715-a5ab-4d13-a888-f857b5967db3" class="">
+</p><ul id="2fdd7c89-bc48-4d72-b7fc-017b0dd247d1" class="block-color-red_background toggle"><li><details open=""><summary><strong>🔑 Ergebnis anzeigen</strong></summary><p id="ce7f0fdc-7233-4524-8e35-6e5ae68c8e13" class=""><span style="border-bottom:0.05em solid"><em>Überprüfe ob deine Werte die selben sind:</em></span></p><figure id="cc8ac533-f677-4124-8d40-7825a8ed44ed" class="image"><a href="Untitled%2030.png"><img style="width:432px" src="Untitled%2030.png"/></a></figure><p id="b297f1fa-95eb-4339-af2b-4fa6f6c39100" class="">
+</p></details></li></ul><p id="b0692f13-a6f7-41bf-ba0f-047923d30bfe" class="">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"><hr/><details open="" style="padding-top:1em"><summary style="font-weight:600;font-size:1.25em;line-height:1.3;margin:0">Resolved inline comments</summary><div class="indented"><div><p style="padding:0.2em"><b>Block text</b>: <mark class="highlight-yellow_background"><strong><mark class="highlight-purple">BONUS: </mark></strong>Füge ein Slicer Visual mit den Expertengruppen als Wert ein. Ändern Sie die Ausrichtung, die Hintergrundfarbe und die Schriftfarbe, so dass es wie auf dem Screenshot aussieht:</mark></p><ul class="toggle"><li><div><span class="user" style="padding:0.2em"><img src="https://s3-us-west-2.amazonaws.com/public.notion-static.com/a5019a16-0454-466d-a75f-b40ad8247940/my-notion-face-portrait.png" class="icon user-icon"/><span><b>Justin SCHMIDT</b> <time style="font-size:0.8em">Mar 28, 2023, 5:15 PM</time></span></span></div><div style="padding:0.2em">Add customization task</div><div style="padding:0.3em"></div></li></ul></div><hr/></div></details></span></body></html>

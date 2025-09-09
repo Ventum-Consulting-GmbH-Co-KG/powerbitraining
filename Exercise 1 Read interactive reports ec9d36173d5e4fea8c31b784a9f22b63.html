@@ -1,0 +1,689 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Exercise 1: Read interactive reports</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 3px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-block;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(50, 48, 44, 1);
+}
+.highlight-gray {
+	color: rgba(115, 114, 110, 1);
+	fill: rgba(115, 114, 110, 1);
+}
+.highlight-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.highlight-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.highlight-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.highlight-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.highlight-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(205, 60, 58, 1);
+	fill: rgba(205, 60, 58, 1);
+}
+.highlight-default_background {
+	color: rgba(50, 48, 44, 1);
+}
+.highlight-gray_background {
+	background: rgba(248, 248, 247, 1);
+}
+.highlight-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.highlight-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.highlight-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.highlight-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.highlight-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.highlight-purple_background {
+	background: rgba(248, 243, 252, 1);
+}
+.highlight-pink_background {
+	background: rgba(252, 241, 246, 1);
+}
+.highlight-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(115, 114, 110, 1);
+	fill: rgba(115, 114, 110, 1);
+}
+.block-color-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.block-color-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.block-color-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.block-color-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.block-color-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(205, 60, 58, 1);
+	fill: rgba(205, 60, 58, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(248, 248, 247, 1);
+}
+.block-color-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.block-color-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.block-color-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.block-color-purple_background {
+	background: rgba(248, 243, 252, 1);
+}
+.block-color-pink_background {
+	background: rgba(252, 241, 246, 1);
+}
+.block-color-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 99, 174, 0.172); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="ec9d3617-3d5e-4fea-8c31-b784a9f22b63" class="page sans"><header><h1 class="page-title">Exercise 1: Read interactive reports</h1><p class="page-description"></p><table class="properties"><tbody></tbody></table></header><div class="page-body"><h1 id="b85e9115-7413-4464-b337-fd622b33ec2d" class="">Szenario</h1><p id="ce1e81d3-8814-4d45-8c04-ddc24015c198" class="">Congratulations! As of today, you are a data analyst for Microsoft&#x27;s Skateboard Store.</p><p id="a6515f06-6b93-42b7-a6f0-ecaf87e9094f" class="">It is important to understand what data is included. The dataset contains information about the sales of skateboards in different stores.</p><p id="4e00842e-e12e-411e-9009-c0dbd778624d" class="">The data includes, among other things, details such as:</p><ul id="e4f2c23e-f498-42c4-9af8-63cdd48cd2cb" class="bulleted-list"><li style="list-style-type:disc">the date of sale</li></ul><ul id="ec3fba50-fee5-460d-ae90-975e72a2160d" class="bulleted-list"><li style="list-style-type:disc">the price</li></ul><ul id="460e30d6-e034-45ea-b26b-88b070c95ac2" class="bulleted-list"><li style="list-style-type:disc">Discount promotions</li></ul><ul id="b33c618a-993d-4439-971a-a3b3616a90a2" class="bulleted-list"><li style="list-style-type:disc">Return rate</li></ul><ul id="dc7e7020-7127-4660-a5e4-3aa30cd07bb5" class="bulleted-list"><li style="list-style-type:disc">the name of the store where the sale was made.</li></ul><p id="438334a8-96f6-48b1-ac44-5b5749694f6f" class="">You can use this information to identify trends in sales and make decisions about how the skateboard store should conduct its business.</p><h1 id="856c91b3-e91b-4c95-acb9-e8b54acf0b88" class="">Anleitung</h1><ul id="7b52c0a7-6d10-4d3c-a7b0-c3dd4bfc3c32" class="block-color-gray_background toggle"><li><details open=""><summary>Wie öffne ich die Datei für diese Übung in Power BI Service?</summary><p id="d736e90d-5d69-410c-970b-ae9983b2c96a" class="">Um einen Arbeitsbereich namens &quot;Power BI Service Schulung&quot; in Power BI Service zu öffnen, folge diesen Schritten:</p><ol type="1" id="878fc53e-fa57-4330-851a-6abb41c46ca6" class="numbered-list" start="1"><li>Gehe zur Power BI-Website: <a href="https://app.powerbi.com/">https://app.powerbi.com/</a>.</li></ol><ol type="1" id="a4acbec9-feaa-4a9b-be82-796678c66b5b" class="numbered-list" start="2"><li>Melde dich mit deinem Microsoft-Konto an.</li></ol><ol type="1" id="f091a70c-8f76-43ad-a166-6cf84f066f8c" class="numbered-list" start="3"><li>Klicke auf &quot;Arbeitsbereiche&quot; in der linken Navigationsleiste.</li></ol><ol type="1" id="6afa670d-0bf1-47d1-9404-980a4cd1e4d3" class="numbered-list" start="4"><li>Klicke auf &quot;Power BI Service Schulung&quot;</li></ol><ol type="1" id="04600d61-3feb-4028-9566-6f453d369c7d" class="numbered-list" start="5"><li>Klicke auf “Übung 1”</li></ol></details></li></ul><h2 id="f655781a-bb99-4d3a-9a79-20c8e59a3789" class="">Aufgabe 1</h2><p id="7855de90-0322-4d0e-9aad-5b586713c35d" class="">Erkunde dich im Bericht und entwickle ein Grundverständnis für die Daten, nutze dafür beide Seiten des Berichtes.</p><ul id="579875f7-0fdb-4712-820f-274af607a643" class="block-color-gray_background toggle"><li><details open=""><summary>Wie wechsle ich zwischen Seiten eines Berichtes?</summary><figure id="8673e463-2da1-40fe-8d1d-81463451a230" class="image"><a href="Untitled%2033.png"><img style="width:480px" src="Untitled%2033.png"/></a></figure><p id="791844ea-52fa-4c35-8130-17cfd279161b" class="">Nutze dafür die linken Seitenbereich mit der Überschrift “Seiten”</p></details></li></ul><h2 id="4849e43e-122d-44cf-b33e-c74a38c4d11a" class="">Aufgabe 2</h2><p id="b59fa5f2-b562-4c23-aa23-a061190255d8" class="">Der Marketingmanager der Microsoft Skateboard Stores möchte eine Werbekampagne starten und braucht deine Hilfe!</p><figure class="block-color-yellow_background callout" style="white-space:pre-wrap;display:flex" id="ece2f3de-662c-48a6-b02c-f9aff953b9f8"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%">Für die folgenden Aufgaben gibt es oft mehr als eine korrekte Antwort. Diskutiert eure Lösungsansätze mit euren Sitznachbarn.</div></figure><ol type="1" id="97953dc7-8e30-42c7-8774-c09fa070931f" class="numbered-list" start="1"><li>Er fragt sich, welches Produkt derzeit am wenigsten Umsatz erwirtschaftet, um durch eine Rabattaktion die Verkaufszahlen zu erhöhen. Welches Produkt sollte er wählen?<ul id="9fda3c35-9562-47cc-8a66-635bfc408c7d" class="block-color-blue_background toggle"><li><details open=""><summary><mark class="highlight-blue_background">💡 Tipp</mark></summary><p id="902652fb-105b-43b5-a7c7-773ecc1c8f94" class="">Produkte sind im Skateboard Store in Kategorien und Segmente unterteilt</p></details></li></ul></li></ol><ol type="1" id="b66ee7bc-8d07-4127-b0fd-e1d19658b715" class="numbered-list" start="2"><li>Um die Kampagne zu optimieren, empfiehlt es sich das Alter der Zielgruppe zu definieren. Welche Altersgruppe würdest du dem Marketingmanager empfehlen um die Kampagne so erfolgreich wie möglich zu machen?<ul id="9649b351-eb95-4dfa-8e9d-b8fe58394717" class="block-color-blue_background toggle"><li><details open=""><summary><mark class="highlight-blue_background">💡 Tipp</mark></summary><p id="99c5d2c0-5c3d-4fe9-a96c-d3d8a93b4af2" class="">Nutze den Analysebaum auf der Seite <em>Umsatz</em></p></details></li></ul></li></ol><ol type="1" id="e03ac8a7-6a9d-43ab-ab7d-31fb6b2141cb" class="numbered-list" start="3"><li>Es gibt die Möglichkeit die Werbung vermehrt einem bestimmten Geschlecht zu zeigen. Wie wirkt sich das Geschlecht der Kunden auf den durchschnittlichen Umsatz aus?<ul id="6928396b-d4f6-421a-90a0-7475d8d3abd9" class="block-color-blue_background toggle"><li><details open=""><summary>💡 Tipp</summary><p id="ad04dec3-bd62-487d-a4b3-e8a104d6a2b9" class="">Nutze die Einflussfaktoranalyse auf der Seite <em>Umsatz</em></p></details></li></ul></li></ol><ol type="1" id="179b848f-b876-4fb6-8961-385b4fac54d1" class="numbered-list" start="4"><li>Der Marketingmanager überlegt in die Werbekampagne eine Bundle-Aktion zu integrieren. Welches Board kauften Kunden am meisten zusammen mit dem in Aufgabe 2. Punkt 1. gewählten Produkt?<p id="05f02a7e-4d0e-40f4-8e71-79c2dccf8386" class=""><mark class="highlight-gray">(Falls du Aufgabe 2. Punkt 1. noch nicht geschafft hast, gehe davon aus, dass </mark><em><mark class="highlight-gray">Flow</mark></em><mark class="highlight-gray"> das Produkt ist)</mark></p><ul id="fa491c49-cc8b-4b8a-a984-65bd2d19fbd2" class="block-color-blue_background toggle"><li><details open=""><summary>💡 Tipp</summary><p id="37707325-a021-41bc-8fd6-99670c4dab73" class="">Nutze die Warenkorbanalyse als Drillthrough auf dem gewählten Produkt auf der Umsatz Seite:</p><figure id="2b6a7347-0159-42c7-adda-8ff2e13d8261" class="image" style="text-align:center"><a href="Untitled%2034.png"><img style="width:384px" src="Untitled%2034.png"/></a></figure></details></li></ul></li></ol><h2 id="5c41dbb6-7fd2-49bd-958a-21d55ad391d0" class="">Aufgabe 3</h2><p id="5441fb75-06ad-4879-90a5-84e2cae4971a" class="">Der Salesmanager der Microsoft Skateboard Stores braucht ein paar Zahlen für sein nächstes Meeting mit dem Geschäftsführer.</p><ol type="1" id="b23be994-78c6-4c05-b9dc-51e211e7c77f" class="numbered-list" start="1"><li>Wie viel kostet ein Skateboard mit dem PowerPoint Design? (”Unit price”)<ul id="1041fb2c-2840-4bd1-ac06-d654087d8446" class="block-color-blue_background toggle"><li><details open=""><summary>💡 Tipp</summary><p id="775887ed-be78-43b8-9300-c076b28f7cbf" class="">Finde das PowerPoint Produkt auf der Umsatzseite. Wenn du den Mauszeiger darüber bewegst, öffnet sich ein Tooltip. Alternativ kannst du das Q&amp;A Tool auf Englisch fragen: “What is the unit price of PowerPoint?”</p></details></li></ul></li></ol><ol type="1" id="daff6c05-a9dc-4e33-993e-ac7394327f30" class="numbered-list" start="2"><li>Welcher Shop hat die meisten Verluste durch Retouren von <span style="border-bottom:0.05em solid">SharePoint</span> Skateboards verbucht? Wie hoch waren die Retouren?<ul id="132c6c75-b1df-464e-ab1f-99d5ec7d2e11" class="block-color-blue_background toggle"><li><details open=""><summary>💡 Tipp</summary><p id="a3f48300-d890-4654-8cbc-81d1054cd18b" class="">Wähle erst Sharepoint Skateboards auf der Retouren Seite aus. Danach sind die Retouren pro Shop bereits nach Produkt gefiltert.</p></details></li></ul></li></ol><ol type="1" id="e405ce03-7fd0-4829-bfb1-c6c65c83e4d7" class="numbered-list" start="3"><li>Er braucht ein Kreisdiagramm das die Anzahl der Retouren pro Altersgruppe zeigt. Generiere es mit dem Q&amp;A Tool auf der Retouren Seite.<ul id="7497809f-db4e-4489-aecf-decbe3cc045e" class="block-color-blue_background toggle"><li><details open=""><summary>💡 Tipp</summary><p id="bf98e192-f282-4bfc-876b-51d387a5e0aa" class="">Q&amp;A ist nur auf Englisch verfügbar. Gib deshalb den folgenden Text in das Tool ein:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1dae42db-dac3-480d-9fb1-e97be10fb257" class="code code-wrap"><code class="language-Flow" style="white-space:pre-wrap;word-break:break-all">pie chart of units returned by age</code></pre></details></li></ul></li></ol></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
